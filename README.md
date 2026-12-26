@@ -1,6 +1,6 @@
 # OrenCut
 
-**OrenCut Studio 有 33 个静音视频动效。** 按编号挑选组件，直接在浏览器预览、改标题或导出 MP4。
+**OrenCut Studio 有 51 个静音视频动效，并内置从素材输入到成片输出的全自动剪辑引擎（AutoEdit）与本地 OpenFilm 剪辑工作台。** 按编号挑选组件，直接在浏览器预览、改标题或导出 MP4，或通过一条命令自动完成节拍分析、分镜编排、特效渲染与响度交付。
 
 [打开 Studio](https://orenfang.github.io/orencut/studio.html) · [下载 27 号试用](https://github.com/OrenFang/orencut/releases/download/studio-v0.2.0/orencut-27.zip) · [下载接口](STUDIO-API.md) · [安装到 Codex](#在-codex-中使用)
 
@@ -38,6 +38,27 @@
 3. 点 **导出 MP4**。用默认设置会直接保存原始静音 MP4。修改后由浏览器本地编码。
 
 AI 可以读取 [组件目录 JSON](https://orenfang.github.io/orencut/catalog.json)，按 `id` 使用 `studioUrl`、`downloadUrl` 或 `previewUrl`。浏览器自动化方法见 [Studio 下载接口](STUDIO-API.md)。
+
+## 全自动剪辑流水线（AutoEdit）
+
+OrenCut 内置从原始素材（视频 / 图片 / 音频 / SRT 字幕）到成片 MP4 的全自动剪辑引擎（源码见 `src/auto-edit/` 与 `scripts/auto-edit.mjs`），集成 **5 套风格预设**、**10 种转场**、**8 种镜头运动**、**8 套电影调色与胶片质感**、**6 种动态字幕**、**音频节拍分析与卡点律动**、**自动音效对齐**，并可穿插嵌入 OrenCut 实时动效组件与导出 OpenFilm 工作台工程。
+
+```sh
+# 1. 从本地 video-shotcraft 同步贴图、免版权 BGM/SFX 与动态补充素材（可选）
+npm run auto-edit:sync
+
+# 2. 运行一键端到端示范（自动分析 BGM 节拍 + 渲染成片 + -14 LUFS 响度标准化）
+npm run auto-edit:demo
+
+# 3. 使用自己的素材自动剪辑
+npm run auto-edit -- \
+  --input ./my-clips --bgm ./bgm.mp3 --srt ./subs.srt \
+  --preset cinematic --aspect 16:9 --orencut 35,38,46,49 \
+  --loudnorm --output out/my-film.mp4
+
+# 4. 在 Remotion Studio 中实时交互调节特效参数
+npm run auto-edit:studio
+```
 
 ## 开发原场景
 

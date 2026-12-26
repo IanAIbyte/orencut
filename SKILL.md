@@ -1,6 +1,6 @@
 ---
 name: orencut
-description: Find, download, preview, and export one of 33 silent OrenCut video effects. Use when the user names OrenCut, requests a component by number, or asks to adapt one of its catalog effects.
+description: Find, download, preview, export one of 51 silent OrenCut video effects, or run the end-to-end AutoEdit automated video editing pipeline. Use when the user names OrenCut, requests a component by number, or asks to auto-edit materials into a finished video.
 ---
 
 # OrenCut

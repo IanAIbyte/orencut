@@ -92,7 +92,7 @@ async function main() {
   const html = await readFile(join(editorSource, 'index.html'), 'utf8');
   const nativeTheme = "    var t = 'dark';\n    try { t = localStorage.getItem('openfilm.theme') || 'dark'; } catch (e) {}";
   assert.equal(html.split(nativeTheme).length, 2, '内嵌剪辑器的原生主题入口不匹配');
-  const darkTheme = `    var t = 'dark';
+  const lightTheme = `    var t = 'light';
     try {
       var chosen = localStorage.getItem('openfilm.theme');
       if (chosen === 'light' || chosen === 'dark' || chosen === 'system') t = chosen;
@@ -100,7 +100,7 @@ async function main() {
     } catch (e) {}`;
   await cp(join(editorSource, 'assets'), join(editorDir, 'assets'), {recursive:true, mode:constants.COPYFILE_FICLONE});
   await cp(join(localRoot,'native-project-bridge.js'), join(editorDir,'assets/orencut-project-bridge.js'), {force:false,errorOnExist:true});
-  await writeFile(join(editorDir, 'index.html'), html.replace(nativeTheme, darkTheme).replace('</head>',
+  await writeFile(join(editorDir, 'index.html'), html.replace(nativeTheme, lightTheme).replace('</head>',
     '<script defer src="/assets/orencut-project-bridge.js"></script>\n</head>'), {flag:'wx'});
   studio = await startStudio({port:0, key, editorDir, advertise:false, openBrowser:()=>{}});
   const studioUrl = new URL(studio.origin);
