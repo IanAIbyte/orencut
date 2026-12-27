@@ -15,6 +15,12 @@
   "name": "orencut",
   "private": true,
   "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "auto-edit": "node scripts/auto-edit.mjs",
+    "auto-edit:demo": "node scripts/auto-edit.mjs --demo --loudnorm",
+    "auto-edit:studio": "remotion studio src/auto-edit/index.tsx --host 127.0.0.1",
+    "auto-edit:sync": "node scripts/sync-shotcraft-assets.mjs",
+    "auto-edit:analyze": "python3 scripts/analyze-beats.py",
     "studio": "node scripts/serve-studio.mjs",
     "studio:34": "remotion studio src/scenes/34/index.tsx --host 127.0.0.1",
     "render:34": "remotion render src/scenes/34/index.tsx --muted",

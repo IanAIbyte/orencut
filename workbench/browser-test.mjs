@@ -165,7 +165,7 @@ export async function checkBrowser({origin, app, project, api, evidence}) {
     await preview.waitFor({state:'visible'});
     await one.locator('.dock-preview-toggle').click();
     assert.ok(await preview.evaluate(video => video.paused));
-    const playhead = stage.getByRole('slider',{name:'Drag the playhead'});
+    const playhead = stage.getByRole('slider',{name:/^(?:Drag the playhead|拖动播放头)$/});
     await playhead.waitFor({state:'visible'});
     await playhead.focus();
     await playhead.press('Home');
@@ -223,7 +223,7 @@ export async function checkBrowser({origin, app, project, api, evidence}) {
     const {project:second} = await api('/api/projects', 'POST', {path:secondPath});
     const projectRoute = `/projects/${second.id}`;
     await editor.locator('[data-project-title-name]').click();
-    await editor.getByRole('button',{name:'All projects…'}).click();
+    await editor.getByRole('button',{name:/^(?:All projects…|全部项目…)$/}).click();
     await editor.getByText(second.name, {exact:true}).dblclick();
     await page.waitForFunction(id => sessionStorage.getItem('orencut.cut.project') === id, second.id);
     assert.equal(page.frames().some(f => new URL(f.url()).pathname === projectRoute), true, '通过原生项目切换进入另一个工程');
